@@ -16,10 +16,10 @@ I audited current permissions, identified over-permissive access, corrected it w
 ls -l
 ls -la
 ls -a
+```
 - `ls -l` lists files with detailed permissions.
 - `ls -la` also shows hidden files.
 - `ls -a` confirms hidden files such as `.project_x.txt`.
-```
 
 Findings: one `drafts` directory, one hidden file `.project_x.txt`, and five project files: `project_k.txt`, `project_m.txt`, `project_r.txt`, `project_t.txt`, and the hidden archived project.
 
@@ -38,25 +38,31 @@ For `-rw-rw-r--`: user and group can read and write, other can only read, nobody
 ## Step 2: Remove Group Read from project_m.txt
 
 Policy: group should not read `project_m.txt`, and other should not have write access to any files.
+```bash
 chmod g-r project_m.txt
 ls -l
+```
 Result: group read removed, verified with `ls -l`.
 
 ## Step 3: Archive Hidden File .project_x.txt
 
 Policy: archived project. Nobody should write to it, user and group should keep read access.
+```bash
 ls -a
 ls -la
 chmod ug-w .project_x.txt
 ls -la
+```
 Result: write removed from user and group with `ug-w`. The leading period in `.project_x.txt` marks it as hidden, so `ls -la` was required to verify.
 
 ## Step 4: Restrict drafts Directory
 
 Policy: only `researcher2` should access `drafts` and its contents. For a directory, execute permission controls access to contents.
+```bash
 ls -la
 chmod g-x drafts
 ls -la
+```
 Result: group execute removed with `g-x`. Only `researcher2` retained execute access. User execute was already present, so no addition was needed.
 
 ## Summary of Changes
