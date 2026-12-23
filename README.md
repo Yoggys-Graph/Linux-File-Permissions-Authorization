@@ -28,11 +28,14 @@ Owner: `researcher2`. Group: `research_team`.
 ## Permission String Explained
 
 Example: `project_t.txt` was `-rw-rw-r--`
-Position	Meaning
-1	File type: `-` regular file, `d` directory
-2-4	User permissions: read, write, execute
-5-7	Group permissions: read, write, execute
-8-10	Other permissions: read, write, execute
+
+| Position | Meaning |
+| --- | --- |
+| 1 | File type: `-` regular file, `d` directory |
+| 2-4 | User permissions: read, write, execute |
+| 5-7 | Group permissions: read, write, execute |
+| 8-10 | Other permissions: read, write, execute |
+
 For `-rw-rw-r--`: user and group can read and write, other can only read, nobody can execute.
 
 ## Step 2: Remove Group Read from project_m.txt
@@ -67,10 +70,11 @@ Result: group execute removed with `g-x`. Only `researcher2` retained execute ac
 
 ## Summary of Changes
 
-Target	Command	Security Reason
-`project_m.txt`	`chmod g-r project_m.txt`	Remove unnecessary group read access
-`.project_x.txt`	`chmod ug-w .project_x.txt`	Archived file, prevent modification
-`drafts`	`chmod g-x drafts`	Only owner should enter directory
+| Target | Command | Security Reason |
+| --- | --- | --- |
+| `project_m.txt` | `chmod g-r project_m.txt` | Remove unnecessary group read access |
+| `.project_x.txt` | `chmod ug-w .project_x.txt` | Archived file, prevent modification |
+| `drafts` | `chmod g-x drafts` | Only owner should enter directory |
 
 ## Lessons Learned
 
